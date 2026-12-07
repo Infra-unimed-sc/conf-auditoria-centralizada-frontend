@@ -22,7 +22,7 @@ kind: ExternalSecret
 metadata:
   # O placeholder 'app-template-secret' será substituído pelo
   # nome curto da aplicação (ex: 'contosoapp-secret') pelo script.
-  name: auditoria-centralizada-fe-secret
+  name: auditoria-centralizada-be-secret
   # O placeholder 'auditoria-centralizada-hml' será substituído pelo valor do CSV.
   namespace: auditoria-centralizada-hml
 spec:
@@ -37,7 +37,7 @@ spec:
   target:
     # O placeholder 'app-template-secret' será substituído pelo
     # nome curto da aplicação (ex: 'contosoapp-secret') pelo script.
-    name: auditoria-centralizada-fe-secret
+    name: auditoria-centralizada-be-secret
     # 'Owner' significa que o ExternalSecret gerencia o ciclo de vida completo da Secret.
     creationPolicy: Owner
   # Define de onde o ExternalSecret deve extrair os dados no Vault.
