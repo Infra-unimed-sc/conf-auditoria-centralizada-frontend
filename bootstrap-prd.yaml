@@ -12,6 +12,8 @@ metadata:
   # O placeholder 'auditoria-centralizada-prd' será substituído pelo valor do CSV
   # (ex: 'contosoapp-prd') pelo script 'transforma_template.sh'.
   name: auditoria-centralizada-prd
+  labels:
+    iam-shared-services-fesc-prd/consumer: "true"
 
 ---
 # 2. ExternalSecret para as Credenciais da Aplicação (PRD)
@@ -47,7 +49,29 @@ spec:
         # pela chave real da Secret no OCI Vault para o ambiente de PRD,
         # conforme preenchido no 'variaveis_template.csv' (ex: 'contosoapp-prd').
         key: auditoria-centralizada-be-secret-prd
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
 
+  name: auditoria-centralizada-rbmq-secret
+
+  namespace: auditoria-centralizada-prd
+spec:
+  secretStoreRef:
+    name: eso-vault-global
+    kind: ClusterSecretStore
+
+  target:
+
+    name: auditoria-centralizada-rbmq-secret
+    # 'Owner' significa que o ExternalSecret gerencia o ciclo de vida completo da Secret.
+    creationPolicy: Owner
+  # Define de onde o ExternalSecret deve extrair os dados no Vault.
+  dataFrom:
+    - extract:
+
+        key: auditoria-centralizada-rbmq-secret-prd
 ---
 # 3. ExternalSecret para o ImagePullSecret (PRD)
 # Este ExternalSecret criará a Secret 'regcred' que permite ao Kubernetes
