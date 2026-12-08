@@ -35,6 +35,8 @@ configMapGenerator:
     literals:
       - APP_LOG_LEVEL=INFO     # Nível de log padrão
       - APP_ENV=development    # Ambiente de execução padrão (pode ser sobrescrito)
+      - BACKEND_URL=http://auditoria-centralizada-be:8080
+      - TZ="<-03>3"
       # Adicione aqui outras variáveis comuns a todas as suas aplicações
       # que terão um valor default e que você quer que possam ser
       # sobrescritas facilmente.
