@@ -1,3 +1,12 @@
+## [0.3.2](https://github.com/Infra-unimed-sc/conf-auditoria-centralizada-frontend/compare/v0.3.1...v0.3.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* **kustomize:** Adiciona BACKEND_URL e TZ ao ConfigMap base ([9d5c0da](https://github.com/Infra-unimed-sc/conf-auditoria-centralizada-frontend/commit/9d5c0dad5cf196d4aa4ae08ebf6143b57f56c9d2))
+
+
+
 ## [0.3.1](https://github.com/Infra-unimed-sc/conf-auditoria-centralizada-frontend/compare/v0.3.0...v0.3.1) (2026-12-08)
 
 
