@@ -1,3 +1,12 @@
+## [0.3.1](https://github.com/Infra-unimed-sc/conf-auditoria-centralizada-frontend/compare/v0.3.0...v0.3.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **kustomize:** Desativa patches de secrets nos overlays ([14c7172](https://github.com/Infra-unimed-sc/conf-auditoria-centralizada-frontend/commit/14c71728cfe788cd13bd0727182242b731de126c))
+
+
+
 # [0.3.0](https://github.com/Infra-unimed-sc/conf-auditoria-centralizada-frontend/compare/v0.2.0...v0.3.0) (2026-12-08)
 
 
