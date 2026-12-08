@@ -1,3 +1,12 @@
+# [0.2.0](https://github.com/Infra-unimed-sc/conf-auditoria-centralizada-frontend/compare/v0.1.1...v0.2.0) (2026-12-08)
+
+
+### Features
+
+* **k8s:** Adiciona PersistentVolume para o RabbitMQ ([384c572](https://github.com/Infra-unimed-sc/conf-auditoria-centralizada-frontend/commit/384c57267fa7e7b46728073f410e7556f52bc3a6))
+
+
+
 ## [0.1.1](https://github.com/Infra-unimed-sc/conf-auditoria-centralizada-frontend/compare/v0.1.0...v0.1.1) (2026-12-07)
 
 
