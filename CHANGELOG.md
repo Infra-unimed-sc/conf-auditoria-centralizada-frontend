@@ -1,3 +1,12 @@
+# [0.3.0](https://github.com/Infra-unimed-sc/conf-auditoria-centralizada-frontend/compare/v0.2.0...v0.3.0) (2026-12-08)
+
+
+### Features
+
+* **bootstrap:** Adiciona secret do RabbitMQ e labels de IAM ([c52eb91](https://github.com/Infra-unimed-sc/conf-auditoria-centralizada-frontend/commit/c52eb911013d1fbbb337d51607b1d52b8b0849d9))
+
+
+
 # [0.2.0](https://github.com/Infra-unimed-sc/conf-auditoria-centralizada-frontend/compare/v0.1.1...v0.2.0) (2026-12-08)
 
 
