@@ -80,3 +80,35 @@ spec:
         # pela chave real da Secret no OCI Vault que contém as credenciais
         # do Docker Registry (preenchida no 'variaveis_template.csv').
         key: oke-regcred
+
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+
+  name: auditoria-centralizada-rabbitmq-pv
+  labels:
+    app: rabbitmq
+spec:
+  # ATENÇÃO: As 'accessModes' devem ser compatíveis com o uso da sua aplicação.
+  # - ReadWriteOnce (RWO): Um Pod pode ler/escrever.
+  # - ReadOnlyMany (ROX): Múltiplos Pods podem ler.
+  # - ReadWriteMany (RWX): Múltiplos Pods podem ler/escrever (comum para NFS/FSS).
+  accessModes:
+    - ReadWriteMany 
+
+  # A política de reclaim 'Retain' é segura para dados críticos.
+  # 'Delete' apagaria o PV e o volume físico junto com o PVC.
+  persistentVolumeReclaimPolicy: Retain
+  volumeMode: Filesystem # Ou 'Block' se for um volume de bloco
+
+  capacity:
+    # ATENÇÃO: O tamanho do PV é CRÍTICO e deve ser ajustado para a necessidade REAL da aplicação.
+    # 10Gi é um valor de exemplo genérico.
+    storage: 5Gi
+
+  csi:
+    driver: fss.csi.oraclecloud.com
+      # ou pelo 'volumeHandle' completo que você usa para o FSS.
+      # Exemplo: ocid1.filesystem.oc1.sa_saopaulo_1.aaaaaaaaaadeflom5zhkllqojx...:/seu-mount-target-ip:/caminho-de-exportacao
+    volumeHandle: ocid1.filesystem.oc1.sa_saopaulo_1.aaaaaaaaaafqkdp7m5zhkllqojxwiottmewxgylpobqxk3dpfuys2ylefuyqaaaa:10.36.254.175:/auditoria-centralizada-rabbit-prd
