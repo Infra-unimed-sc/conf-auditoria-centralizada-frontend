@@ -18,10 +18,10 @@ components:
   - ../../../../github_REPO-CONF-BASE/kustomize/components/bindings/devs-ro
 
 patches:
-  - path: patches/hml-deployment-secret-env-patch.yaml
-    target:
-      kind: Deployment
-      name: base-deployment
+  # - path: patches/hml-deployment-secret-env-patch.yaml
+  #   target:
+  #     kind: Deployment
+  #     name: base-deployment
   - path: patches/hml-deployment-container-port-patch.yaml
     target:
       kind: Deployment

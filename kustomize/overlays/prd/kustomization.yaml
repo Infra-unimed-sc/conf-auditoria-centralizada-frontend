@@ -18,10 +18,10 @@ components:
   - ../../../../github_REPO-CONF-BASE/kustomize/components/bindings/devs-ro
 
 patches:
-  - path: patches/prd-deployment-secret-env-patch.yaml
-    target:
-      kind: Deployment
-      name: base-deployment
+  # - path: patches/prd-deployment-secret-env-patch.yaml
+  #   target:
+  #     kind: Deployment
+  #     name: base-deployment
   - path: patches/prd-deployment-container-port-patch.yaml
     target:
       kind: Deployment
