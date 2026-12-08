@@ -12,6 +12,8 @@ metadata:
   # O placeholder 'auditoria-centralizada-hml' será substituído pelo valor do CSV
   # (ex: 'contosoapp-hml') pelo script 'transforma_template.sh'.
   name: auditoria-centralizada-hml
+  labels:
+    iam-shared-services-fesc-hml/consumer: "true"
 
 ---
 # 2. ExternalSecret para as Credenciais da Aplicação (HML)
@@ -47,7 +49,29 @@ spec:
         # pela chave real da Secret no OCI Vault para o ambiente de HML,
         # conforme preenchido no 'variaveis_template.csv' (ex: 'contosoapp-hml').
         key: auditoria-centralizada-be-secret-hml
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
 
+  name: auditoria-centralizada-rbmq-secret
+
+  namespace: auditoria-centralizada-hml
+spec:
+  secretStoreRef:
+    name: eso-vault-global
+    kind: ClusterSecretStore
+
+  target:
+
+    name: auditoria-centralizada-rbmq-secret
+    # 'Owner' significa que o ExternalSecret gerencia o ciclo de vida completo da Secret.
+    creationPolicy: Owner
+  # Define de onde o ExternalSecret deve extrair os dados no Vault.
+  dataFrom:
+    - extract:
+
+        key: auditoria-centralizada-rbmq-secret-hml
 ---
 # 3. ExternalSecret para o ImagePullSecret (HML)
 # Este ExternalSecret criará a Secret 'regcred' que permite ao Kubernetes
